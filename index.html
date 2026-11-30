@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhuvesh Arveti | Aerospace & Manufacturing Engineer</title>
+<style>
+  :root{
+    --bg:#2e3647;
+    --bg-alt:#374156;
+    --card:#3a4458;
+    --border:#5a647c;
+    --text:#f8f9fb;
+    --muted:#d2d9e6;
+    --accent:#4fb8ee;
+    --accent2:#5fe0ac;
+    --maxw:1050px;
+    --nav-h:68px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    line-height:1.65;
+  }
+  a{color:var(--accent); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+  section, .hero{ scroll-margin-top:var(--nav-h); }
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    height:var(--nav-h);
+    display:flex; align-items:center;
+    background:rgba(38,46,62,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    width:100%; max-width:var(--maxw); margin:0 auto; padding:0 24px;
+  }
+  nav .logo{font-weight:700; letter-spacing:0.5px; color:var(--text); font-size:1.02rem;}
+  nav .logo span{color:var(--accent);}
+  nav ul{list-style:none; display:flex; gap:6px; margin:0; padding:0;}
+  nav ul li a{
+    color:var(--muted); font-size:0.9rem; font-weight:600;
+    padding:8px 14px; border-radius:7px; display:inline-block;
+    transition:background .15s ease, color .15s ease;
+  }
+  nav ul li a:hover{color:var(--text); background:var(--card); text-decoration:none;}
+  nav ul li a.active{color:#06141b; background:var(--accent);}
+  .nav-toggle{display:none;}
+
+  /* HERO */
+  .hero{
+    padding:100px 24px 72px;
+    text-align:left;
+    border-bottom:1px solid var(--border);
+    background:
+      radial-gradient(circle at 85% 20%, rgba(94,200,248,0.10), transparent 45%),
+      radial-gradient(circle at 10% 80%, rgba(124,245,196,0.08), transparent 40%);
+  }
+  .hero .eyebrow{
+    color:var(--accent2); font-size:0.85rem; letter-spacing:2px; text-transform:uppercase; font-weight:600;
+  }
+  .hero h1{
+    font-size:2.9rem; margin:10px 0 6px; color:#fff; font-weight:700;
+  }
+  .hero h2{
+    font-size:1.25rem; font-weight:400; color:var(--muted); margin:0 0 22px;
+  }
+  .hero p{max-width:660px; color:var(--muted); margin-bottom:28px;}
+  .btn-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    display:inline-block; padding:11px 22px; border-radius:8px; font-weight:600; font-size:0.92rem;
+    border:1px solid var(--border); transition:all .15s ease; cursor:pointer;
+  }
+  .btn-primary{background:var(--accent); color:#06141b; border-color:var(--accent);}
+  .btn-primary:hover{background:#7fd6fb; text-decoration:none;}
+  .btn-ghost{color:var(--text); background:transparent;}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent); text-decoration:none;}
+
+  section{padding:72px 24px; border-bottom:1px solid var(--border);}
+  section:last-of-type{border-bottom:none;}
+  .section-title{
+    font-size:0.85rem; text-transform:uppercase; letter-spacing:2px; color:var(--accent);
+    font-weight:700; margin-bottom:8px;
+  }
+  .section-head h2{font-size:1.85rem; color:#fff; margin:0 0 36px;}
+
+  /* ABOUT / EDUCATION */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:24px;}
+  .edu-card{
+    background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px;
+  }
+  .edu-card h3{margin:0 0 4px; color:#fff; font-size:1.05rem;}
+  .edu-card .meta{color:var(--muted); font-size:0.88rem; margin-bottom:10px;}
+  .edu-card .gpa{display:inline-block; background:rgba(94,200,248,0.14); color:var(--accent); padding:3px 10px; border-radius:20px; font-size:0.8rem; font-weight:600; margin-bottom:10px;}
+  .coursework{font-size:0.9rem; color:var(--muted);}
+  .cert-list{list-style:none; margin:10px 0 0; padding:0; font-size:0.9rem; color:var(--muted);}
+  .cert-list li{display:flex; align-items:flex-start; gap:8px; margin-bottom:9px;}
+  .cert-list li::before{content:'✓'; color:var(--accent2); font-weight:700;}
+
+  /* SKILLS */
+  .skills-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px;}
+  .skill-card{background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px;}
+  .skill-card h4{margin:0 0 12px; color:var(--accent2); font-size:0.95rem;}
+  .tag-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    background:var(--bg-alt); border:1px solid var(--border); color:var(--text);
+    padding:5px 11px; border-radius:6px; font-size:0.82rem;
+  }
+
+  /* RESEARCH / EXPERIENCE TIMELINE */
+  .timeline-item{
+    position:relative; padding-left:28px; margin-bottom:38px; border-left:2px solid var(--border);
+  }
+  .timeline-item:last-child{margin-bottom:0;}
+  .timeline-item::before{
+    content:''; position:absolute; left:-7px; top:4px; width:12px; height:12px; border-radius:50%;
+    background:var(--accent); box-shadow:0 0 0 4px rgba(94,200,248,0.18);
+  }
+  .timeline-item h3{color:#fff; margin:0 0 2px; font-size:1.1rem;}
+  .timeline-item .role{color:var(--accent); font-size:0.9rem; font-weight:600; margin-bottom:2px;}
+  .timeline-item .meta{color:var(--muted); font-size:0.85rem; margin-bottom:12px;}
+  .timeline-item ul{margin:0; padding-left:18px; color:var(--muted); font-size:0.94rem;}
+  .timeline-item li{margin-bottom:6px;}
+
+  /* PROJECTS */
+  .project-card{
+    background:var(--card); border:1px solid var(--border); border-radius:14px; padding:28px; margin-bottom:28px;
+  }
+  .project-card .ptitle-row{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:6px;}
+  .project-card h3{margin:0; color:#fff; font-size:1.25rem;}
+  .project-card .pmeta{color:var(--muted); font-size:0.85rem; margin-bottom:16px;}
+  .project-card p{color:var(--muted); margin:0 0 14px; font-size:0.95rem;}
+  .project-img{
+    width:100%; border-radius:10px; border:1px solid var(--border); margin:14px 0; display:block;
+    background:#fff;
+  }
+  .img-caption{color:var(--muted); font-size:0.78rem; text-align:center; margin-top:-8px; margin-bottom:14px;}
+  .img-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .highlight-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:16px 0;}
+  .highlight-box{background:var(--bg-alt); border:1px solid var(--border); border-radius:8px; padding:12px 14px;}
+  .highlight-box .num{color:var(--accent2); font-weight:700; font-size:1rem;}
+  .highlight-box .lbl{color:var(--muted); font-size:0.78rem;}
+  .stack-tags{margin-top:10px;}
+  .attachment-link{
+    display:inline-flex; align-items:center; gap:8px; margin-top:16px;
+    background:var(--bg-alt); border:1px solid var(--border); color:var(--text);
+    padding:9px 16px; border-radius:8px; font-size:0.85rem; font-weight:600;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .attachment-link:hover{border-color:var(--accent); color:var(--accent); text-decoration:none;}
+  .attachment-link .ic{font-size:1rem;}
+
+  /* LEADERSHIP */
+  .leader-card{background:var(--card); border:1px solid var(--border); border-radius:12px; padding:26px;}
+  .leader-card h3{color:#fff; margin:0 0 2px;}
+  .leader-card .role{color:var(--accent); font-weight:600; font-size:0.9rem; margin-bottom:14px;}
+  .leader-card ul{padding-left:18px; color:var(--muted);}
+  .leader-card li{margin-bottom:8px;}
+
+  /* CONTACT */
+  .contact-box{
+    background:var(--card); border:1px solid var(--border); border-radius:14px;
+    padding:40px; text-align:center;
+  }
+  .contact-box h2{color:#fff; margin-top:0;}
+  .contact-box p{color:var(--muted);}
+  .contact-links{display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-top:20px;}
+
+  footer{text-align:center; padding:28px; color:var(--muted); font-size:0.82rem;}
+
+  /* Back to top */
+  #backToTop{
+    position:fixed; right:22px; bottom:22px; z-index:60;
+    width:42px; height:42px; border-radius:50%;
+    background:var(--accent); color:#06141b; border:none;
+    font-size:1.1rem; font-weight:700; cursor:pointer;
+    display:none; align-items:center; justify-content:center;
+    box-shadow:0 4px 14px rgba(0,0,0,0.35);
+  }
+  #backToTop.show{display:flex;}
+
+  @media (max-width:760px){
+    .about-grid{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:1fr;}
+    .highlight-grid{grid-template-columns:1fr 1fr;}
+    .img-row{grid-template-columns:1fr;}
+    .hero h1{font-size:2.1rem;}
+    nav ul{gap:2px; overflow-x:auto; max-width:68vw;}
+    nav ul li a{font-size:0.78rem; padding:7px 9px; white-space:nowrap;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">Bhuvesh<span>.</span>Arveti</div>
+    <ul id="navLinks">
+      <li><a href="#about" data-nav>About</a></li>
+      <li><a href="#experience" data-nav>Experience</a></li>
+      <li><a href="#projects" data-nav>Projects</a></li>
+      <li><a href="#leadership" data-nav>Leadership</a></li>
+      <li><a href="#contact" data-nav>Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">Manufacturing & Aerospace Engineering @ Penn State</div>
+    <h1>Bhuvesh Arveti</h1>
+    <h2>Engineer building autonomous hardware & studying how fluids separate from curved surfaces</h2>
+    <p>I'm a dual-degree Manufacturing and Aerospace Engineering student at Penn State (GPA 3.79), splitting my time between hands-on robotics builds and aerodynamics research. My work spans CAD, embedded controls, and experimental fluid dynamics.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="mailto:abhuvesh716@gmail.com">Get in Touch</a>
+      <a class="btn btn-ghost" href="https://linkedin.com/in/bhuvesharveti" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-title">About</div>
+      <h2>Education & Credentials</h2>
+    </div>
+    <div class="about-grid">
+      <div class="edu-card">
+        <span class="gpa">GPA: 3.79</span>
+        <h3>The Pennsylvania State University</h3>
+        <div class="meta">Dual B.S., Manufacturing & Aerospace Engineering · University Park, PA · Expected May 2028</div>
+        <div class="coursework"><strong>Coursework:</strong> Statics & Structures, Dynamics, Linear Algebra, MATLAB Programming & Computation, Multivariable Calculus, Mechanics & Electromagnetism</div>
+      </div>
+      <div class="edu-card">
+        <h3>Certifications</h3>
+        <ul class="cert-list">
+          <li>Certified SolidWorks Associate (CSWA)</li>
+          <li>Autodesk Fusion 360 Certified User</li>
+          <li>AutoCAD Certified User</li>
+          <li>Autodesk Inventor Certified User</li>
+          <li>Microsoft Azure AI Fundamentals (AI-900)</li>
+          <li>RECF Pre-Engineering & Robotics Certificate</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-title">Capabilities</div>
+      <h2>Technical Toolkit</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h4>CAD & Prototyping</h4>
+        <div class="tag-row">
+          <span class="tag">SolidWorks</span><span class="tag">Fusion 360</span>
+          <span class="tag">Autodesk Inventor</span><span class="tag">AutoCAD</span>
+          <span class="tag">Revit</span><span class="tag">FDM 3D Printing</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Programming & Software</h4>
+        <div class="tag-row">
+          <span class="tag">MATLAB</span><span class="tag">Java</span>
+          <span class="tag">C++</span><span class="tag">Python</span><span class="tag">Git</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Robotics & Hardware</h4>
+        <div class="tag-row">
+          <span class="tag">Microcontrollers</span><span class="tag">Ultrasonic & LiDAR Sensors</span>
+          <span class="tag">Motor Controllers</span><span class="tag">Soldering</span><span class="tag">Drivetrain Design</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h4>Experimental & Research</h4>
+        <div class="tag-row">
+          <span class="tag">Stereo PIV</span><span class="tag">Wind Tunnel Testing</span>
+          <span class="tag">Aerodynamic Trade Studies</span><span class="tag">Data Reduction in MATLAB</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-title">Experience</div>
+      <h2>Internship / Research Experience</h2>
+    </div>
+
+    <div class="timeline-item">
+      <h3>University of South Florida</h3>
+      <div class="role">Undergraduate Research Intern — Fluid Dynamics Lab</div>
+      <div class="meta">Tampa, FL · May 2026 – August 2026</div>
+      <ul>
+        <li>Built a modular wind-tunnel test fixture with swappable slide-in nozzles so curved wall-jet configurations could be tested back-to-back without re-machining hardware.</li>
+        <li>Studied how a jet sheet behaves as it wraps around a cylindrical surface — tracking where the boundary layer thickens, spreads, and ultimately detaches.</li>
+        <li>Reduced raw PIV data into velocity-decay and shear-layer-thickness plots in MATLAB, cross-checking results against decades-old wall-jet literature.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <h3>Purdue University</h3>
+      <div class="role">Undergraduate Research Intern — Advisor: Dr. Volodymyr Bilotkach</div>
+      <div class="meta">West Lafayette, IN · May 2025 – May 2026</div>
+      <ul>
+        <li>Looked at how ground-effect tricks borrowed from race-car aerodynamics (diffusers, underbody shaping) might translate into added lift and efficiency for eVTOL and UAV airframes.</li>
+        <li>Ran side-by-side trade studies on low-Reynolds-number wing-body shapes to find configurations that cut drag during the tricky hover-to-forward-flight transition.</li>
+        <li>Synthesized a stack of aerodynamics papers on passive flow control and vortex dynamics into design-ready summaries for the autonomous aircraft team.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-title">Portfolio</div>
+      <h2>Featured Projects</h2>
+    </div>
+
+    <!-- JetClean -->
+    <div class="project-card">
+      <div class="ptitle-row">
+        <h3>JetClean — Autonomous Pressure Washing Robot</h3>
+      </div>
+      <div class="pmeta">Lead Designer & Builder (Independent Project) · Tampa, FL · August 2024 – Present</div>
+      <p>JetClean started as an answer to a pretty unglamorous problem: pressure-washing crews lose time and consistency to fatigue, and driveway jobs routinely run long because of it. The robot hooks into a garden hose and a consumer-grade 2000–3000 PSI electric washer, then autonomously works a driveway in back-and-forth passes instead of a person dragging a wand around for half an hour.</p>
+
+      <div class="highlight-grid">
+        <div class="highlight-box"><div class="num">2000–3000 PSI</div><div class="lbl">Adjustable pressure range</div></div>
+        <div class="highlight-box"><div class="num">90%+</div><div class="lbl">Target surface coverage</div></div>
+        <div class="highlight-box"><div class="num">0.3–0.4s</div><div class="lbl">Measured control response time</div></div>
+        <div class="highlight-box"><div class="num">&lt;$1,000</div><div class="lbl">Prototype cost vs. ~$12k commercial unit</div></div>
+      </div>
+
+      <p><strong>How it came together:</strong> Three concepts were on the table early on — an all-in-one robot with an onboard water tank, a lighter hose-fed "separated" design, and a stationary unit with a rotating spray arm. Running them through a weighted decision matrix (water pressure and safety weighted heaviest) made the hose-fed separated design the clear winner, mainly because dropping the onboard tank solved both the weight and mobility problems at once.</p>
+      <p><strong>Debugging the build:</strong> Early prototypes pivoted around one back wheel instead of the chassis center during turns — traced back to the electronics box sitting unevenly over the rear axle. Recentering the battery and control hub fixed it outright. A separate fix swapped the direct-drive motor mounts for a bevel-gear setup borrowed from FRC drivetrain practice, which cut down drift almost immediately. The surface-cleaner attachment also needed a second pass: mounting it flush caused the bristles to drag and stall the robot, so it was raised slightly on spacers to keep contact without the friction penalty.</p>
+      <p><strong>Where it stands:</strong> Autonomous distance control holds to within about 3cm over a 2-meter run, and lateral drift stays under the 4cm target. The open problem is runtime — the battery sags past the 40-minute mark and can't yet sustain a full 90-minute driveway job, which is the next thing to redesign around.</p>
+      <div class="stack-tags tag-row">
+        <span class="tag">SolidWorks / Inventor</span><span class="tag">Java (FTC robotics libraries)</span>
+        <span class="tag">OpenCV</span><span class="tag">Ultrasonic sensors</span><span class="tag">3D Printing</span><span class="tag">Microcontrollers</span>
+      </div>
+      <a class="attachment-link" href="jetclean_design_report.pdf" target="_blank" rel="noopener">
+        <span class="ic">📎</span> Full Design & Testing Report (PDF)
+      </a>
+    </div>
+
+    <!-- Convex Wall Jet Research -->
+    <div class="project-card">
+      <div class="ptitle-row">
+        <h3>Flow Separation on a Convex Wall Jet</h3>
+      </div>
+      <div class="pmeta">University of South Florida — Fluid Dynamics Lab</div>
+      <p>This project looks at a deceptively simple question with real aerospace payoff: when a thin jet of air is blown along a curved (convex) surface, where does it stop sticking to that surface, and why? The answer matters for things like NOTAR helicopter tail rotors, circulation-control airfoils, and DARPA's CRANE X-65 — any design that uses blown air instead of moving control surfaces.</p>
+
+      <div class="highlight-grid">
+        <div class="highlight-box"><div class="num">5,000</div><div class="lbl">PIV image frames binned by separation location</div></div>
+        <div class="highlight-box"><div class="num">~20°</div><div class="lbl">Shift in separation angle between upwash & downwash</div></div>
+      </div>
+
+      <p><strong>Approach:</strong> A plenum-fed nozzle blew air tangentially over a 4-inch-radius cylinder inside a wind tunnel, with small forcing elements at the nozzle lip used to lock in a steady pattern of counter-rotating streamwise vortices. Stereo PIV cameras captured velocity fields in both cross-stream and streamwise planes so the flow could be reconstructed in all three directions.</p>
+      <p><strong>What the data showed:</strong> Separation wasn't a clean, uniform line — it rippled into a wavy, "cellular" pattern directly tied to the vortex pairs. Where a vortex pushed flow up and away from the wall (upwash), separation happened noticeably earlier; where it pushed flow back down (downwash), separation was delayed by as much as 20 degrees. Binning 5,000 PIV frames by instantaneous separation-point position and running POD (Proper Orthogonal Decomposition) on the results pointed to a secondary, travelling-wave instability as the mechanism driving that unsteadiness — a step toward answering the lab's core open question about how centrifugal vortices provoke separation on curved walls.</p>
+      <div class="stack-tags tag-row">
+        <span class="tag">Stereo PIV</span><span class="tag">MATLAB</span><span class="tag">POD Analysis</span><span class="tag">Wind Tunnel Testing</span>
+      </div>
+      <a class="attachment-link" href="convex_wall_jet_research.pdf" target="_blank" rel="noopener">
+        <span class="ic">📎</span> Research Slides (PDF)
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="leadership">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-title">Leadership</div>
+      <h2>Leadership & Involvement</h2>
+    </div>
+    <div class="leader-card">
+      <h3>Middleton Robotics</h3>
+      <div class="role">President · Tampa, FL · June 2024 – June 2025</div>
+      <ul>
+        <li><strong>Running the program:</strong> Oversaw 150+ students across seven teams (1 FRC, 3 FTC, 3 VEX) — setting build-season timelines and keeping mechanical and electrical sub-teams coordinated week to week.</li>
+        <li><strong>Worlds run:</strong> Helped FRC Team 1369 reach the FIRST World Championship for the first time since 2019, picking up the Engineering Inspiration Award at regionals and the Rising All-Star Award at Worlds along the way.</li>
+        <li><strong>Funding the season:</strong> Brought in $50,000+ in sponsorships and STEM grants, funding everything from machine shop tooling to competition travel.</li>
+        <li><strong>Teaching CAD:</strong> Led weekly SolidWorks and Inventor workshops for 40+ new members, covering modeling fundamentals, assemblies, and shop safety.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2>Let's build something.</h2>
+      <p>Open to research collaborations, internships, and robotics projects.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:abhuvesh716@gmail.com">abhuvesh716@gmail.com</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/bhuvesharveti" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="tel:+18135918180">(813) 591-8180</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Bhuvesh Arveti · State College, PA · Built with HTML/CSS
+</footer>
+
+<button id="backToTop" title="Back to top">↑</button>
+
+<script>
+  // Active nav highlighting based on scroll position
+  const sections = ['about','experience','projects','leadership','contact'].map(id => document.getElementById(id));
+  const navLinks = Array.from(document.querySelectorAll('#navLinks a'));
+
+  // Manual smooth-scroll handling (more reliable than relying on default anchor jump / CSS scroll-behavior across browsers)
+  document.querySelectorAll('a[data-nav]').forEach(link => {
+    link.addEventListener('click', function(e){
+      e.preventDefault();
+      const targetId = this.getAttribute('href').slice(1);
+      const target = document.getElementById(targetId);
+      if(target){
+        const y = target.getBoundingClientRect().top + window.pageYOffset - (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 68);
+        window.scrollTo({top:y, behavior:'smooth'});
+        history.pushState(null, '', '#' + targetId);
+      }
+    });
+  });
+
+  function setActiveLink(){
+    let current = '';
+    const offset = 90;
+    sections.forEach(sec => {
+      if(sec && window.scrollY >= sec.offsetTop - offset){
+        current = sec.id;
+      }
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', setActiveLink);
+  window.addEventListener('load', setActiveLink);
+
+  // Back to top button
+  const backBtn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backBtn.classList.toggle('show', window.scrollY > 500);
+  });
+  backBtn.addEventListener('click', () => {
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+</script>
+
+</body>
+</html>
